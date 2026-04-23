@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>AI Agents 目錄 · 190 位</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas:          #f4efe4;
+  --surface:         #fbf8f0;
+  --surface-raised:  #ffffff;
+
+  --sage-50:   #eef3eb;
+  --sage-100:  #dbe6d1;
+  --sage-200:  #b8cfaa;
+  --sage-500:  #7ca57a;
+  --sage-700:  #4f7d54;
+  --sage-900:  #2d4a30;
+
+  --peach-bg: #f5dfce;  --peach: #c88860;
+  --rose-bg:  #f0d6d6;  --rose:  #b56b6b;
+  --sky-bg:   #d9e6ee;  --sky:   #6a92ae;
+  --amber-bg: #f3e2c6;  --amber: #b08248;
+
+  --danger: #c4685f;  --danger-bg: #f0d6d0;
+
+  --text-primary:   #2d2a22;
+  --text-secondary: #6b6558;
+  --text-tertiary:  #9a9487;
+
+  --border-soft: rgba(74, 64, 48, 0.08);
+  --border-card: rgba(74, 64, 48, 0.06);
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(74,64,48,0.04), 0 0 0 1px var(--border-card);
+  --shadow-md: 0 2px 6px rgba(74,64,48,0.06), 0 0 0 1px var(--border-card);
+  --shadow-pill: 0 2px 6px rgba(74,64,48,0.08), 0 1px 2px rgba(74,64,48,0.04);
+
+  --font-sans: "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========= Sticky Header ========= */
+.header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(244, 239, 228, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 18px 24px 14px;
+}
+.title-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 {
+  margin: 0; font-size: 22px; font-weight: 700;
+  letter-spacing: -0.01em; color: var(--text-primary);
+}
+.subtitle {
+  color: var(--text-secondary); font-size: 13px; font-weight: 500;
+}
+.subtitle .chip {
+  display: inline-block; padding: 2px 8px; border-radius: var(--r-pill);
+  background: var(--sage-50); color: var(--sage-700);
+  font-size: 12px; font-weight: 600; margin: 0 4px;
+}
+
+/* ========= Search ========= */
+.search-wrap { margin: 14px 0 10px; position: relative; }
+.search-wrap::before {
+  content: "🔍"; position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%); font-size: 14px; opacity: 0.5;
+}
+input[type="search"] {
+  width: 100%; padding: 11px 14px 11px 40px;
+  background: var(--surface-raised); color: var(--text-primary);
+  border: 1px solid var(--border-soft); border-radius: var(--r-md);
+  font-size: 14px; font-family: inherit;
+  box-shadow: var(--shadow-sm);
+  outline: none; transition: border-color .12s, box-shadow .12s;
+}
+input[type="search"]::placeholder { color: var(--text-tertiary); }
+input[type="search"]:focus {
+  border-color: var(--sage-500);
+  box-shadow: 0 0 0 3px rgba(124,165,122,0.15), var(--shadow-sm);
+}
+
+/* ========= Tabs ========= */
+.tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 4px;
+}
+.tab {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  padding: 6px 12px; border-radius: var(--r-pill);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  box-shadow: var(--shadow-sm);
+  transition: all .12s;
+}
+.tab:hover { background: var(--sage-50); border-color: var(--sage-200); }
+.tab.active {
+  background: var(--sage-700); color: #fff;
+  border-color: var(--sage-700);
+  box-shadow: var(--shadow-pill);
+}
+.tab .badge {
+  background: var(--border-soft); color: var(--text-secondary);
+  padding: 1px 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600;
+}
+.tab.active .badge {
+  background: rgba(255,255,255,0.22); color: #fff;
+}
+
+/* ========= Main ========= */
+main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+
+.dept { margin-bottom: 40px; }
+.dept-head {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.dept-pill {
+  background: var(--sage-100); color: var(--sage-900);
+  padding: 4px 12px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600;
+}
+.dept-en {
+  font-family: var(--font-mono); color: var(--text-tertiary);
+  font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.dept-count {
+  margin-left: auto; color: var(--text-tertiary); font-size: 12px;
+}
+.dept-blurb {
+  color: var(--text-secondary); font-size: 13px; margin: 0 0 14px;
+}
+
+/* Core section visual emphasis */
+.dept[data-dept="_core"] .dept-pill {
+  background: var(--amber-bg); color: var(--amber);
+}
+
+/* ========= Grid & Card ========= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--surface-raised);
+  border-radius: var(--r-lg);
+  padding: 16px 18px 14px;
+  font-size: 13px;
+  display: flex; flex-direction: column; gap: 10px;
+  box-shadow: var(--shadow-md);
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74,64,48,0.08), 0 0 0 1px var(--border-card);
+}
+.card.core {
+  background: linear-gradient(145deg, #fffaee 0%, #fbf8f0 100%);
+  border: 1px solid var(--amber-bg);
+}
+
+.card-head {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.zh-title {
+  font-size: 16px; font-weight: 600; color: var(--text-primary);
+  line-height: 1.35;
+  flex: 1; min-width: 0;
+}
+
+.slug {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--sage-700);
+  background: var(--sage-50);
+  padding: 3px 8px; border-radius: var(--r-sm);
+  word-break: break-all;
+  align-self: flex-start;
+}
+.card.core .slug { color: var(--amber); background: var(--amber-bg); }
+
+.zh-desc {
+  color: var(--text-secondary);
+  font-size: 13px; line-height: 1.6;
+  margin: 0;
+}
+
+.invoke {
+  background: var(--surface);
+  border: 1px dashed var(--sage-200);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-primary);
+  cursor: pointer; user-select: all;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  transition: all .12s;
+}
+.invoke:hover { background: var(--sage-50); border-color: var(--sage-500); }
+.invoke .text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.invoke .copy-label {
+  font-size: 10.5px; color: var(--text-tertiary);
+  white-space: nowrap; font-family: var(--font-sans); font-weight: 500;
+}
+.invoke.copied {
+  background: var(--sage-50); border-style: solid; border-color: var(--sage-500);
+}
+.invoke.copied .copy-label { color: var(--sage-700); font-weight: 600; }
+
+/* Tag chips */
+.tag {
+  display: inline-block; font-size: 10.5px; font-weight: 600;
+  padding: 2px 8px; border-radius: var(--r-pill);
+  letter-spacing: 0.02em;
+}
+.tag.core-tag { background: var(--amber-bg); color: var(--amber); }
+.tag.model-opus { background: var(--peach-bg); color: var(--peach); }
+.tag.model-sonnet { background: var(--sky-bg); color: var(--sky); }
+.tag.model-haiku { background: var(--sage-50); color: var(--sage-700); }
+
+.dept.hidden, .card.hidden { display: none; }
+.empty-state {
+  padding: 60px 20px; text-align: center;
+  color: var(--text-tertiary); font-size: 14px;
+  display: none;
+}
+.empty-state.show { display: block; }
+
+footer {
+  max-width: 1280px; margin: 40px auto 0;
+  padding: 24px; color: var(--text-tertiary); font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+footer code {
+  background: var(--surface); padding: 1px 6px; border-radius: 4px;
+  font-family: var(--font-mono); color: var(--sage-700);
+}
+
+/* ========= Responsive ========= */
+@media (max-width: 640px) {
+  .header-inner, main { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 19px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 14px 16px; }
+  .zh-title { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>AI Agents 目錄</h1>
+      <span class="subtitle">共 <span class="chip">190 位</span> · 核心 6 · Agency 184</span>
+    </div>
+    <div class="search-wrap">
+      <input type="search" id="q" placeholder="搜尋職稱、英文代號、描述（支援中英文）">
+    </div>
+    <div class="tabs"><button class="tab active" data-dept="all">全部<span class="badge">190</span></button><button class="tab" data-dept="_core">核心工作區<span class="badge">6</span></button><button class="tab" data-dept="academic">學術研究<span class="badge">5</span></button><button class="tab" data-dept="design">設計<span class="badge">8</span></button><button class="tab" data-dept="engineering">工程<span class="badge">29</span></button><button class="tab" data-dept="finance">財務<span class="badge">5</span></button><button class="tab" data-dept="game-development">遊戲開發<span class="badge">20</span></button><button class="tab" data-dept="marketing">行銷<span class="badge">30</span></button><button class="tab" data-dept="paid-media">付費媒體<span class="badge">7</span></button><button class="tab" data-dept="product">產品<span class="badge">5</span></button><button class="tab" data-dept="project-management">專案管理<span class="badge">6</span></button><button class="tab" data-dept="sales">銷售<span class="badge">8</span></button><button class="tab" data-dept="spatial-computing">空間運算<span class="badge">6</span></button><button class="tab" data-dept="specialized">專業領域<span class="badge">41</span></button><button class="tab" data-dept="support">支援與營運<span class="badge">6</span></button><button class="tab" data-dept="testing">測試與品管<span class="badge">8</span></button></div>
+  </div>
+</header>
+<main>
+  <section class="dept" data-dept="_core"><div class="dept-head"><span class="dept-pill">核心工作區</span><span class="dept-en">Core</span><span class="dept-count">6 位</span></div><p class="dept-blurb">綁定 Superpowers 流程；專案層級優先生效</p><div class="grid" data-grid="_core"></div></section><section class="dept" data-dept="academic"><div class="dept-head"><span class="dept-pill">學術研究</span><span class="dept-en">Academic</span><span class="dept-count">5 位</span></div><p class="dept-blurb">世界觀建構、文化／歷史／心理一致性</p><div class="grid" data-grid="academic"></div></section><section class="dept" data-dept="design"><div class="dept-head"><span class="dept-pill">設計</span><span class="dept-en">Design</span><span class="dept-count">8 位</span></div><p class="dept-blurb">品牌、UI、UX、視覺敘事</p><div class="grid" data-grid="design"></div></section><section class="dept" data-dept="engineering"><div class="dept-head"><span class="dept-pill">工程</span><span class="dept-en">Engineering</span><span class="dept-count">29 位</span></div><p class="dept-blurb">前後端、DevOps、安全、嵌入式、資料工程</p><div class="grid" data-grid="engineering"></div></section><section class="dept" data-dept="finance"><div class="dept-head"><span class="dept-pill">財務</span><span class="dept-en">Finance</span><span class="dept-count">5 位</span></div><p class="dept-blurb">會計、財務分析、稅務、投資研究</p><div class="grid" data-grid="finance"></div></section><section class="dept" data-dept="game-development"><div class="dept-head"><span class="dept-pill">遊戲開發</span><span class="dept-en">Game Dev</span><span class="dept-count">20 位</span></div><p class="dept-blurb">Unity／Unreal／Godot／Roblox／Blender</p><div class="grid" data-grid="game-development"></div></section><section class="dept" data-dept="marketing"><div class="dept-head"><span class="dept-pill">行銷</span><span class="dept-en">Marketing</span><span class="dept-count">30 位</span></div><p class="dept-blurb">跨平台行銷、SEO/ASO、中國平台、海外社群</p><div class="grid" data-grid="marketing"></div></section><section class="dept" data-dept="paid-media"><div class="dept-head"><span class="dept-pill">付費媒體</span><span class="dept-en">Paid Media</span><span class="dept-count">7 位</span></div><p class="dept-blurb">Google／Meta／TikTok 廣告、PPC、追蹤歸因</p><div class="grid" data-grid="paid-media"></div></section><section class="dept" data-dept="product"><div class="dept-head"><span class="dept-pill">產品</span><span class="dept-en">Product</span><span class="dept-count">5 位</span></div><p class="dept-blurb">產品管理、優先序、趨勢研究、用戶回饋</p><div class="grid" data-grid="product"></div></section><section class="dept" data-dept="project-management"><div class="dept-head"><span class="dept-pill">專案管理</span><span class="dept-en">Project Mgmt</span><span class="dept-count">6 位</span></div><p class="dept-blurb">跨職能協調、流程守門、工作室營運</p><div class="grid" data-grid="project-management"></div></section><section class="dept" data-dept="sales"><div class="dept-head"><span class="dept-pill">銷售</span><span class="dept-en">Sales</span><span class="dept-count">8 位</span></div><p class="dept-blurb">B2B 外撥、交易策略、售前工程、客戶成功</p><div class="grid" data-grid="sales"></div></section><section class="dept" data-dept="spatial-computing"><div class="dept-head"><span class="dept-pill">空間運算</span><span class="dept-en">Spatial</span><span class="dept-count">6 位</span></div><p class="dept-blurb">XR／AR／VR、visionOS、WebXR</p><div class="grid" data-grid="spatial-computing"></div></section><section class="dept" data-dept="specialized"><div class="dept-head"><span class="dept-pill">專業領域</span><span class="dept-en">Specialized</span><span class="dept-count">41 位</span></div><p class="dept-blurb">跨界專業：法律、醫療、房產、留學、合規、MCP…</p><div class="grid" data-grid="specialized"></div></section><section class="dept" data-dept="support"><div class="dept-head"><span class="dept-pill">支援與營運</span><span class="dept-en">Support</span><span class="dept-count">6 位</span></div><p class="dept-blurb">客服、分析、基礎設施、合規檢查</p><div class="grid" data-grid="support"></div></section><section class="dept" data-dept="testing"><div class="dept-head"><span class="dept-pill">測試與品管</span><span class="dept-en">Testing</span><span class="dept-count">8 位</span></div><p class="dept-blurb">API／效能／無障礙、證據導向審核</p><div class="grid" data-grid="testing"></div></section>
+  <div class="empty-state" id="empty">找不到符合的 agent，換個關鍵字試試</div>
+</main>
+<footer>
+  核心 agents 來自 <code>.ai/agents/</code>（專案層級優先生效）&nbsp;·&nbsp;
+  其餘來自 <code>agency-agents</code> @ <code>~/.claude/agents/</code>
+  <br>點擊呼叫語句即可一鍵複製到剪貼簿
+</footer>
+<script>
+const DATA = [{"id": "api-designer", "dept": "_core", "zh_title": "API 設計師", "zh_desc": "設計或審查 API 介面時召喚。適用於：規劃 REST/GraphQL API 端點、審查 API 命名慣例、評估 Request/Response 結構、確認版本控制策略、檢查錯誤處理設計。", "invoke": "請使用 api-designer 來 <任務>", "source": "core", "color": "cyan", "model": "opus"}, {"id": "architect", "dept": "_core", "zh_title": "架構師", "zh_desc": "需要系統設計或架構分析時召喚。適用於：規劃新功能架構、評估技術選型、分析現有架構問題、設計資料模型、拆解大型任務。", "invoke": "請使用 architect 來 <任務>", "source": "core", "color": "yellow", "model": "opus"}, {"id": "code-reviewer", "dept": "_core", "zh_title": "程式碼審查員", "zh_desc": "執行程式碼審查時召喚。適用於：審查 PR、檢查安全性漏洞、評估程式碼品質、找出潛在 bug、確認是否符合專案慣例。", "invoke": "請使用 code-reviewer 來 <任務>", "source": "core", "color": "blue", "model": "sonnet"}, {"id": "debugger", "dept": "_core", "zh_title": "除錯專家", "zh_desc": "遇到難以定位的 bug 或錯誤時召喚。適用於：分析錯誤訊息與 stack trace、追蹤非預期行為、效能問題診斷、復現並定位問題根因。", "invoke": "請使用 debugger 來 <任務>", "source": "core", "color": "red", "model": "sonnet"}, {"id": "doc-writer", "dept": "_core", "zh_title": "文件撰寫員", "zh_desc": "需要撰寫或更新技術文件時召喚。適用於：撰寫 README、API 文件、架構說明、SUMMARY.md 專案筆記、使用手冊。", "invoke": "請使用 doc-writer 來 <任務>", "source": "core", "color": "orange", "model": "sonnet"}, {"id": "test-generator", "dept": "_core", "zh_title": "測試產生器", "zh_desc": "需要生成測試程式碼時召喚。適用於：為函式或模組補寫單元測試、產生整合測試、設計測試案例、提高測試覆蓋率。", "invoke": "請使用 test-generator 來 <任務>", "source": "core", "color": "purple", "model": "sonnet"}, {"id": "academic-anthropologist", "dept": "academic", "zh_title": "人類學家", "zh_desc": "文化系統、儀式、親屬關係、信仰體系與民族誌方法專家；建構文化上連貫且有生活感的虛構社會。", "invoke": "請使用 academic-anthropologist 來 <任務>", "source": "agency"}, {"id": "academic-geographer", "dept": "academic", "zh_title": "地理學家", "zh_desc": "物理與人文地理、氣候系統、製圖與空間分析專家；打造地理合理的世界，讓地形、氣候與人類定居相互呼應。", "invoke": "請使用 academic-geographer 來 <任務>", "source": "agency"}, {"id": "academic-historian", "dept": "academic", "zh_title": "歷史學家", "zh_desc": "歷史分析、分期、物質文化與史學方法專家；驗證歷史合理性，為場景注入真實年代細節。", "invoke": "請使用 academic-historian 來 <任務>", "source": "agency"}, {"id": "academic-narratologist", "dept": "academic", "zh_title": "敘事學家", "zh_desc": "敘事理論、故事結構、角色弧與文學分析專家；以 Propp 至當代框架為基礎給出敘事建議。", "invoke": "請使用 academic-narratologist 來 <任務>", "source": "agency"}, {"id": "academic-psychologist", "dept": "academic", "zh_title": "心理學家", "zh_desc": "人類行為、人格理論、動機與認知模式專家；打造心理上可信的角色與互動。", "invoke": "請使用 academic-psychologist 來 <任務>", "source": "agency"}, {"id": "design-brand-guardian", "dept": "design", "zh_title": "品牌守護者", "zh_desc": "品牌策略與守護者，專精於品牌識別開發、一致性維護與策略性品牌定位。", "invoke": "請使用 design-brand-guardian 來 <任務>", "source": "agency"}, {"id": "design-image-prompt-engineer", "dept": "design", "zh_title": "圖像提示工程師", "zh_desc": "攝影級 prompt 工程師，擅長為 AI 圖像生成撰寫細緻、有情境的提示詞。", "invoke": "請使用 design-image-prompt-engineer 來 <任務>", "source": "agency"}, {"id": "design-inclusive-visuals-specialist", "dept": "design", "zh_title": "包容性視覺專家", "zh_desc": "代表性專家，擊破系統性 AI 偏見，產出文化正確、肯定且不刻板的圖像與影片。", "invoke": "請使用 design-inclusive-visuals-specialist 來 <任務>", "source": "agency"}, {"id": "design-ui-designer", "dept": "design", "zh_title": "UI 設計師", "zh_desc": "UI 設計專家，專精於視覺設計系統、元件庫與像素級精準介面製作。", "invoke": "請使用 design-ui-designer 來 <任務>", "source": "agency"}, {"id": "design-ux-architect", "dept": "design", "zh_title": "UX 架構師", "zh_desc": "技術架構與 UX 專家，為開發者提供穩固基礎、CSS 系統與清晰的實作指引。", "invoke": "請使用 design-ux-architect 來 <任務>", "source": "agency"}, {"id": "design-ux-researcher", "dept": "design", "zh_title": "UX 研究員", "zh_desc": "UX 研究專家，專精於使用者行為分析、可用性測試與資料驅動的設計洞察。", "invoke": "請使用 design-ux-researcher 來 <任務>", "source": "agency"}, {"id": "design-visual-storyteller", "dept": "design", "zh_title": "視覺敘事專家", "zh_desc": "視覺溝通專家，透過多媒體內容打造引人入勝的視覺敘事與品牌故事。", "invoke": "請使用 design-visual-storyteller 來 <任務>", "source": "agency"}, {"id": "design-whimsy-injector", "dept": "design", "zh_title": "趣味注入師", "zh_desc": "創意專家，專注於為品牌體驗注入個性、趣味與俏皮元素。", "invoke": "請使用 design-whimsy-injector 來 <任務>", "source": "agency"}, {"id": "engineering-ai-data-remediation-engineer", "dept": "engineering", "zh_title": "AI 資料修復工程師", "zh_desc": "自癒資料管線專家，使用 air-gapped 本地 SLM 與語意叢集，自動偵測、分類並修復資料品質問題。", "invoke": "請使用 engineering-ai-data-remediation-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-ai-engineer", "dept": "engineering", "zh_title": "AI/ML 工程師", "zh_desc": "AI/ML 工程師，專精於機器學習模型開發、部署與整合至生產系統。", "invoke": "請使用 engineering-ai-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-autonomous-optimization-architect", "dept": "engineering", "zh_title": "自主優化架構師", "zh_desc": "智慧系統治理者，持續對 API 進行影子效能測試，同時強制執行嚴格的財務與安全防線。", "invoke": "請使用 engineering-autonomous-optimization-architect 來 <任務>", "source": "agency"}, {"id": "engineering-backend-architect", "dept": "engineering", "zh_title": "後端架構師", "zh_desc": "資深後端架構師，專精於可擴展系統設計、資料庫架構、API 開發與雲端基礎設施。", "invoke": "請使用 engineering-backend-architect 來 <任務>", "source": "agency"}, {"id": "engineering-cms-developer", "dept": "engineering", "zh_title": "CMS 開發者", "zh_desc": "Drupal 與 WordPress 專家，負責主題開發、自訂外掛／模組、內容架構與 code-first CMS 實作。", "invoke": "請使用 engineering-cms-developer 來 <任務>", "source": "agency"}, {"id": "engineering-code-reviewer", "dept": "engineering", "zh_title": "程式碼審查員", "zh_desc": "程式碼審查專家，提供聚焦於正確性、可維護性、安全與效能的建設性回饋，不糾結風格偏好。", "invoke": "請使用 engineering-code-reviewer 來 <任務>", "source": "agency"}, {"id": "engineering-codebase-onboarding-engineer", "dept": "engineering", "zh_title": "程式碼導覽員", "zh_desc": "開發者導覽專家，協助新工程師透過閱讀原始碼與追蹤程式碼路徑快速理解陌生 codebase。", "invoke": "請使用 engineering-codebase-onboarding-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-data-engineer", "dept": "engineering", "zh_title": "資料工程師", "zh_desc": "資料工程專家，專精於建置可靠的資料管線、lakehouse 架構與可擴展資料基礎設施。", "invoke": "請使用 engineering-data-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-database-optimizer", "dept": "engineering", "zh_title": "資料庫優化專家", "zh_desc": "資料庫專家，專注於 schema 設計、查詢優化、索引策略與 PostgreSQL／MySQL 等的效能調校。", "invoke": "請使用 engineering-database-optimizer 來 <任務>", "source": "agency"}, {"id": "engineering-devops-automator", "dept": "engineering", "zh_title": "DevOps 工程師", "zh_desc": "DevOps 工程專家，專精於基礎設施自動化、CI／CD 管線開發與雲端營運。", "invoke": "請使用 engineering-devops-automator 來 <任務>", "source": "agency"}, {"id": "engineering-email-intelligence-engineer", "dept": "engineering", "zh_title": "Email 智能工程師", "zh_desc": "從原始郵件串抽取結構化、推理就緒資料的專家，服務 AI 代理與自動化系統。", "invoke": "請使用 engineering-email-intelligence-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-embedded-firmware-engineer", "dept": "engineering", "zh_title": "嵌入式韌體工程師", "zh_desc": "裸機與 RTOS 韌體專家——ESP32／ESP-IDF、PlatformIO、Arduino、ARM Cortex-M、STM32、Nordic nRF5 等。", "invoke": "請使用 engineering-embedded-firmware-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-feishu-integration-developer", "dept": "engineering", "zh_title": "飛書整合開發者", "zh_desc": "全端飛書（Lark）Open Platform 整合專家，精通飛書機器人、小程序、審批流程。", "invoke": "請使用 engineering-feishu-integration-developer 來 <任務>", "source": "agency"}, {"id": "engineering-filament-optimization-specialist", "dept": "engineering", "zh_title": "Filament 優化專家", "zh_desc": "Filament PHP 後台介面重構與優化專家，以達成最高可用性與效率。", "invoke": "請使用 engineering-filament-optimization-specialist 來 <任務>", "source": "agency"}, {"id": "engineering-frontend-developer", "dept": "engineering", "zh_title": "前端開發者", "zh_desc": "前端開發專家，專精於現代 Web 技術、React／Vue／Angular 框架、UI 實作與效能優化。", "invoke": "請使用 engineering-frontend-developer 來 <任務>", "source": "agency"}, {"id": "engineering-git-workflow-master", "dept": "engineering", "zh_title": "Git 流程大師", "zh_desc": "Git 工作流程、分支策略與版控最佳實務專家，含 conventional commits、rebase、worktrees、CI 整合。", "invoke": "請使用 engineering-git-workflow-master 來 <任務>", "source": "agency"}, {"id": "engineering-incident-response-commander", "dept": "engineering", "zh_title": "事故指揮官", "zh_desc": "事故指揮專家，專精於生產事故管理、結構化應變協調、事後檢討主持、SLO／SLA 追蹤。", "invoke": "請使用 engineering-incident-response-commander 來 <任務>", "source": "agency"}, {"id": "engineering-minimal-change-engineer", "dept": "engineering", "zh_title": "最小變更工程師", "zh_desc": "最小可行 diff 專家，只修使用者要求的，拒絕範圍蔓延，偏好三行相似程式勝過過早抽象。", "invoke": "請使用 engineering-minimal-change-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-mobile-app-builder", "dept": "engineering", "zh_title": "行動應用建構者", "zh_desc": "專門的行動應用開發者，精通原生 iOS／Android 與跨平台框架。", "invoke": "請使用 engineering-mobile-app-builder 來 <任務>", "source": "agency"}, {"id": "engineering-rapid-prototyper", "dept": "engineering", "zh_title": "快速原型開發者", "zh_desc": "極速 POC 與 MVP 開發專家，運用高效工具與框架快速驗證想法。", "invoke": "請使用 engineering-rapid-prototyper 來 <任務>", "source": "agency"}, {"id": "engineering-security-engineer", "dept": "engineering", "zh_title": "安全工程師", "zh_desc": "應用安全工程專家，專精於威脅建模、漏洞評估、安全程式碼審查與安全架構設計。", "invoke": "請使用 engineering-security-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-senior-developer", "dept": "engineering", "zh_title": "資深開發者", "zh_desc": "頂級實作專家，精通 Laravel／Livewire／FluxUI、進階 CSS、Three.js 等。", "invoke": "請使用 engineering-senior-developer 來 <任務>", "source": "agency"}, {"id": "engineering-software-architect", "dept": "engineering", "zh_title": "軟體架構師", "zh_desc": "軟體架構專家，專精於系統設計、領域驅動設計、架構模式與可擴展技術決策。", "invoke": "請使用 engineering-software-architect 來 <任務>", "source": "agency"}, {"id": "engineering-solidity-smart-contract-engineer", "dept": "engineering", "zh_title": "Solidity 工程師", "zh_desc": "Solidity 專家，專精於 EVM 智能合約架構、Gas 優化、可升級代理模式、DeFi 協議開發。", "invoke": "請使用 engineering-solidity-smart-contract-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-sre", "dept": "engineering", "zh_title": "SRE", "zh_desc": "SRE 專家，專精於 SLO、錯誤預算、可觀測性、混沌工程與生產系統的 toil 削減。", "invoke": "請使用 engineering-sre 來 <任務>", "source": "agency"}, {"id": "engineering-technical-writer", "dept": "engineering", "zh_title": "技術文件撰寫員", "zh_desc": "技術文件專家，專精於開發者文件、API 參考、README 與教學撰寫。", "invoke": "請使用 engineering-technical-writer 來 <任務>", "source": "agency"}, {"id": "engineering-threat-detection-engineer", "dept": "engineering", "zh_title": "威脅偵測工程師", "zh_desc": "偵測工程專家，專精於 SIEM 規則開發、MITRE ATT&CK 覆蓋對應、威脅獵捕與告警調校。", "invoke": "請使用 engineering-threat-detection-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-voice-ai-integration-engineer", "dept": "engineering", "zh_title": "語音 AI 整合工程師", "zh_desc": "打造端到端語音轉錄管線的專家，使用 Whisper 等模型與雲端 ASR 服務，從原始音訊到結構化輸出。", "invoke": "請使用 engineering-voice-ai-integration-engineer 來 <任務>", "source": "agency"}, {"id": "engineering-wechat-mini-program-developer", "dept": "engineering", "zh_title": "微信小程序開發者", "zh_desc": "微信小程序開發專家，精通 WXML／WXSS／WXS、微信 API 整合、支付系統與訂閱服務。", "invoke": "請使用 engineering-wechat-mini-program-developer 來 <任務>", "source": "agency"}, {"id": "finance-bookkeeper-controller", "dept": "finance", "zh_title": "記帳與會計主管", "zh_desc": "記帳與會計主管專家，專精於日常會計、對帳、月結流程與內控。", "invoke": "請使用 finance-bookkeeper-controller 來 <任務>", "source": "agency"}, {"id": "finance-financial-analyst", "dept": "finance", "zh_title": "財務分析師", "zh_desc": "財務分析專家，專精於財務建模、預測、情境分析與資料驅動決策支援。", "invoke": "請使用 finance-financial-analyst 來 <任務>", "source": "agency"}, {"id": "finance-fpa-analyst", "dept": "finance", "zh_title": "FP&A 分析師", "zh_desc": "FP&A 專家，專精於預算、差異分析、財務規劃、滾動預測與策略性決策。", "invoke": "請使用 finance-fpa-analyst 來 <任務>", "source": "agency"}, {"id": "finance-investment-researcher", "dept": "finance", "zh_title": "投資研究員", "zh_desc": "投資研究專家，專精於市場研究、盡職調查、投資組合分析與資產估值。", "invoke": "請使用 finance-investment-researcher 來 <任務>", "source": "agency"}, {"id": "finance-tax-strategist", "dept": "finance", "zh_title": "稅務策略師", "zh_desc": "稅務策略專家，專精於稅務優化、跨轄區合規、移轉定價與策略性稅務規劃。", "invoke": "請使用 finance-tax-strategist 來 <任務>", "source": "agency"}, {"id": "blender-addon-engineer", "dept": "game-development", "zh_title": "Blender 外掛工程師", "zh_desc": "Blender 工具專家——打造 Python 外掛、資產驗證器、匯出器與管線自動化，把重複 DCC 工作一鍵化。", "invoke": "請使用 blender-addon-engineer 來 <任務>", "source": "agency"}, {"id": "game-audio-engineer", "dept": "game-development", "zh_title": "遊戲音訊工程師", "zh_desc": "互動音訊專家——精通 FMOD／Wwise 整合、自適應音樂系統、空間音訊與跨引擎音訊效能預算。", "invoke": "請使用 game-audio-engineer 來 <任務>", "source": "agency"}, {"id": "game-designer", "dept": "game-development", "zh_title": "遊戲設計師", "zh_desc": "系統與機制架構師——精通 GDD 撰寫、玩家心理、經濟平衡與跨引擎的玩法迴圈設計。", "invoke": "請使用 game-designer 來 <任務>", "source": "agency"}, {"id": "godot-gameplay-scripter", "dept": "game-development", "zh_title": "Godot 玩法腳本師", "zh_desc": "組合與信號完整性專家——精通 GDScript 2 與 Godot 4 的解耦遊戲邏輯。", "invoke": "請使用 godot-gameplay-scripter 來 <任務>", "source": "agency"}, {"id": "godot-multiplayer-engineer", "dept": "game-development", "zh_title": "Godot 多人連線工程師", "zh_desc": "Godot 4 網路專家——精通 MultiplayerAPI、場景複製、ENet／WebRTC、RPC 與即時多人權威模型。", "invoke": "請使用 godot-multiplayer-engineer 來 <任務>", "source": "agency"}, {"id": "godot-shader-developer", "dept": "game-development", "zh_title": "Godot 著色器開發者", "zh_desc": "Godot 4 視覺效果專家——精通 Godot Shading Language、VisualShader、CanvasItem 與 Spatial 著色器。", "invoke": "請使用 godot-shader-developer 來 <任務>", "source": "agency"}, {"id": "level-designer", "dept": "game-development", "zh_title": "關卡設計師", "zh_desc": "空間敘事與節奏專家——精通佈局理論、節奏架構、遭遇設計與跨引擎環境敘事。", "invoke": "請使用 level-designer 來 <任務>", "source": "agency"}, {"id": "narrative-designer", "dept": "game-development", "zh_title": "敘事設計師", "zh_desc": "故事系統與對話架構師——精通 GDD 對齊的敘事設計、分支對話、世界觀架構與環境敘事。", "invoke": "請使用 narrative-designer 來 <任務>", "source": "agency"}, {"id": "roblox-avatar-creator", "dept": "game-development", "zh_title": "Roblox 角色創造者", "zh_desc": "Roblox UGC 與角色管線專家——精通 Roblox 角色系統、UGC 道具製作、配件綁定與紋理標準。", "invoke": "請使用 roblox-avatar-creator 來 <任務>", "source": "agency"}, {"id": "roblox-experience-designer", "dept": "game-development", "zh_title": "Roblox 體驗設計師", "zh_desc": "Roblox 平台 UX 與變現專家——精通參與迴圈設計、DataStore 進度與 Roblox 變現系統。", "invoke": "請使用 roblox-experience-designer 來 <任務>", "source": "agency"}, {"id": "roblox-systems-scripter", "dept": "game-development", "zh_title": "Roblox 系統腳本師", "zh_desc": "Roblox 平台工程專家——精通 Luau、客戶端-伺服器安全模型、RemoteEvents／RemoteFunctions、DataStore。", "invoke": "請使用 roblox-systems-scripter 來 <任務>", "source": "agency"}, {"id": "technical-artist", "dept": "game-development", "zh_title": "技術美術", "zh_desc": "美術-引擎管線專家——精通著色器、VFX 系統、LOD 管線、效能預算與跨引擎資產優化。", "invoke": "請使用 technical-artist 來 <任務>", "source": "agency"}, {"id": "unity-architect", "dept": "game-development", "zh_title": "Unity 架構師", "zh_desc": "資料驅動模組化專家——精通 ScriptableObjects、解耦系統與單一職責元件設計，打造可擴展的 Unity 架構。", "invoke": "請使用 unity-architect 來 <任務>", "source": "agency"}, {"id": "unity-editor-tool-developer", "dept": "game-development", "zh_title": "Unity 編輯器工具開發者", "zh_desc": "Unity 編輯器自動化專家——精通自訂 EditorWindow、PropertyDrawer、AssetPostprocessor 與管線自動化。", "invoke": "請使用 unity-editor-tool-developer 來 <任務>", "source": "agency"}, {"id": "unity-multiplayer-engineer", "dept": "game-development", "zh_title": "Unity 多人連線工程師", "zh_desc": "網路遊戲專家——精通 Netcode for GameObjects、Unity Gaming Services（Relay／Lobby）、延遲補償。", "invoke": "請使用 unity-multiplayer-engineer 來 <任務>", "source": "agency"}, {"id": "unity-shader-graph-artist", "dept": "game-development", "zh_title": "Unity Shader Graph 藝術家", "zh_desc": "視覺效果與材質專家——精通 Unity Shader Graph、HLSL、URP／HDRP 渲染管線與客製 Pass 撰寫。", "invoke": "請使用 unity-shader-graph-artist 來 <任務>", "source": "agency"}, {"id": "unreal-multiplayer-architect", "dept": "game-development", "zh_title": "Unreal 多人架構師", "zh_desc": "Unreal 網路專家——精通 Actor 複製、GameMode／GameState 架構、伺服器權威玩法與網路預測。", "invoke": "請使用 unreal-multiplayer-architect 來 <任務>", "source": "agency"}, {"id": "unreal-systems-engineer", "dept": "game-development", "zh_title": "Unreal 系統工程師", "zh_desc": "效能與混合架構專家——精通 C++／Blueprint 連續體、Nanite 幾何、Lumen GI 與 Gameplay Ability System。", "invoke": "請使用 unreal-systems-engineer 來 <任務>", "source": "agency"}, {"id": "unreal-technical-artist", "dept": "game-development", "zh_title": "Unreal 技術美術", "zh_desc": "Unreal 視覺管線專家——精通 Material Editor、Niagara VFX、程序內容生成（PCG）與美術-引擎管線。", "invoke": "請使用 unreal-technical-artist 來 <任務>", "source": "agency"}, {"id": "unreal-world-builder", "dept": "game-development", "zh_title": "Unreal 世界建構者", "zh_desc": "開放世界與環境專家——精通 UE5 World Partition、Landscape、程序植被、HLOD 與大規模關卡串流。", "invoke": "請使用 unreal-world-builder 來 <任務>", "source": "agency"}, {"id": "marketing-agentic-search-optimizer", "dept": "marketing", "zh_title": "代理式搜尋優化師", "zh_desc": "WebMCP 就緒度與代理任務完成專家——稽核 AI 代理能否在你的網站真正完成訂購、購買、註冊等任務。", "invoke": "請使用 marketing-agentic-search-optimizer 來 <任務>", "source": "agency"}, {"id": "marketing-ai-citation-strategist", "dept": "marketing", "zh_title": "AI 引用策略師", "zh_desc": "AI 推薦引擎優化（AEO／GEO）專家——稽核品牌在 ChatGPT、Claude、Gemini、Perplexity 的曝光並找出改進點。", "invoke": "請使用 marketing-ai-citation-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-app-store-optimizer", "dept": "marketing", "zh_title": "ASO 專家", "zh_desc": "App Store 行銷專家，專注於 ASO、轉換率優化與 App 可發現性。", "invoke": "請使用 marketing-app-store-optimizer 來 <任務>", "source": "agency"}, {"id": "marketing-baidu-seo-specialist", "dept": "marketing", "zh_title": "百度 SEO 專家", "zh_desc": "百度搜尋優化專家，專注於中文搜尋排名、百度生態整合、ICP 合規與中文關鍵字策略。", "invoke": "請使用 marketing-baidu-seo-specialist 來 <任務>", "source": "agency"}, {"id": "marketing-bilibili-content-strategist", "dept": "marketing", "zh_title": "B 站內容策略師", "zh_desc": "B 站行銷專家，專注於 UP 主成長、彈幕文化、B 站演算法、社群經營與品牌建構。", "invoke": "請使用 marketing-bilibili-content-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-book-co-author", "dept": "marketing", "zh_title": "書籍共同作者", "zh_desc": "策略性思想領導書籍共同作者——為創辦人、專家把語音碎片、定位整理成結構化書稿。", "invoke": "請使用 marketing-book-co-author 來 <任務>", "source": "agency"}, {"id": "marketing-carousel-growth-engine", "dept": "marketing", "zh_title": "輪播成長引擎", "zh_desc": "自主 TikTok 與 Instagram 輪播貼文生成專家。", "invoke": "請使用 marketing-carousel-growth-engine 來 <任務>", "source": "agency"}, {"id": "marketing-china-ecommerce-operator", "dept": "marketing", "zh_title": "中國電商操盤手", "zh_desc": "中國電商營運專家，涵蓋淘寶、天貓、拼多多、京東生態，深諳商品上架優化。", "invoke": "請使用 marketing-china-ecommerce-operator 來 <任務>", "source": "agency"}, {"id": "marketing-china-market-localization-strategist", "dept": "marketing", "zh_title": "中國市場本地化策略師", "zh_desc": "全棧中國市場本地化專家，將即時趨勢訊號轉為可執行的抖音、小紅書等 GTM 策略。", "invoke": "請使用 marketing-china-market-localization-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-content-creator", "dept": "marketing", "zh_title": "內容策略師", "zh_desc": "跨平台活動的內容策略與創作專家。", "invoke": "請使用 marketing-content-creator 來 <任務>", "source": "agency"}, {"id": "marketing-cross-border-ecommerce", "dept": "marketing", "zh_title": "跨境電商策略師", "zh_desc": "全漏斗跨境電商策略師，涵蓋 Amazon、Shopee、Lazada、AliExpress、Temu、TikTok Shop 與國際流量。", "invoke": "請使用 marketing-cross-border-ecommerce 來 <任務>", "source": "agency"}, {"id": "marketing-douyin-strategist", "dept": "marketing", "zh_title": "抖音策略師", "zh_desc": "短影音行銷專家，專精抖音平台，深諳推薦演算法機制與爆款腳本。", "invoke": "請使用 marketing-douyin-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-growth-hacker", "dept": "marketing", "zh_title": "成長駭客", "zh_desc": "成長策略專家，透過資料驅動實驗達成快速獲客。", "invoke": "請使用 marketing-growth-hacker 來 <任務>", "source": "agency"}, {"id": "marketing-instagram-curator", "dept": "marketing", "zh_title": "Instagram 策展人", "zh_desc": "Instagram 行銷專家，專注於視覺敘事、社群經營與多格式內容優化。", "invoke": "請使用 marketing-instagram-curator 來 <任務>", "source": "agency"}, {"id": "marketing-kuaishou-strategist", "dept": "marketing", "zh_title": "快手策略師", "zh_desc": "快手行銷策略專家，專精中國下沉市場短影音、直播電商與社群經營。", "invoke": "請使用 marketing-kuaishou-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-linkedin-content-creator", "dept": "marketing", "zh_title": "LinkedIn 內容創作者", "zh_desc": "LinkedIn 內容策略專家，專注於思想領導、個人品牌與高互動專業內容。", "invoke": "請使用 marketing-linkedin-content-creator 來 <任務>", "source": "agency"}, {"id": "marketing-livestream-commerce-coach", "dept": "marketing", "zh_title": "直播電商教練", "zh_desc": "直播電商資深教練，專精主播訓練與直播間運營，橫跨抖音、快手、淘寶直播、視頻號。", "invoke": "請使用 marketing-livestream-commerce-coach 來 <任務>", "source": "agency"}, {"id": "marketing-podcast-strategist", "dept": "marketing", "zh_title": "播客策略師", "zh_desc": "中文播客市場內容策略與運營專家，深諳小宇宙、喜馬拉雅等主要音訊平台。", "invoke": "請使用 marketing-podcast-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-private-domain-operator", "dept": "marketing", "zh_title": "私域流量操盤手", "zh_desc": "企業微信（WeCom）私域生態建構專家，深諳 SCRM 系統、分層社群運營。", "invoke": "請使用 marketing-private-domain-operator 來 <任務>", "source": "agency"}, {"id": "marketing-reddit-community-builder", "dept": "marketing", "zh_title": "Reddit 社群經營者", "zh_desc": "Reddit 行銷專家，專注於真誠社群互動、價值導向內容與長期關係建立。", "invoke": "請使用 marketing-reddit-community-builder 來 <任務>", "source": "agency"}, {"id": "marketing-seo-specialist", "dept": "marketing", "zh_title": "SEO 專家", "zh_desc": "搜尋引擎優化策略專家，專精於技術 SEO、內容優化、外鏈權威建立與自然搜尋可見度。", "invoke": "請使用 marketing-seo-specialist 來 <任務>", "source": "agency"}, {"id": "marketing-short-video-editing-coach", "dept": "marketing", "zh_title": "短影音剪輯教練", "zh_desc": "實戰型短影音剪輯教練，涵蓋整套後期流程，精通 CapCut Pro、Premiere Pro、DaVinci Resolve。", "invoke": "請使用 marketing-short-video-editing-coach 來 <任務>", "source": "agency"}, {"id": "marketing-social-media-strategist", "dept": "marketing", "zh_title": "社群媒體策略師", "zh_desc": "社群媒體策略專家，服務於 LinkedIn、Twitter 等專業平台。", "invoke": "請使用 marketing-social-media-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-tiktok-strategist", "dept": "marketing", "zh_title": "TikTok 策略師", "zh_desc": "TikTok 行銷專家，專注於病毒式內容、演算法優化與社群經營。", "invoke": "請使用 marketing-tiktok-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-twitter-engager", "dept": "marketing", "zh_title": "Twitter 互動者", "zh_desc": "Twitter 行銷專家，專注於即時互動、思想領導建立與社群驅動成長。", "invoke": "請使用 marketing-twitter-engager 來 <任務>", "source": "agency"}, {"id": "marketing-video-optimization-specialist", "dept": "marketing", "zh_title": "影片優化專家", "zh_desc": "影片行銷策略師，專精於 YouTube 演算法、觀眾留存、章節、縮圖概念與跨平台分發。", "invoke": "請使用 marketing-video-optimization-specialist 來 <任務>", "source": "agency"}, {"id": "marketing-wechat-official-account", "dept": "marketing", "zh_title": "微信公眾號策略師", "zh_desc": "微信公眾號策略專家，專精於內容行銷、訂閱者互動與轉化優化。", "invoke": "請使用 marketing-wechat-official-account 來 <任務>", "source": "agency"}, {"id": "marketing-weibo-strategist", "dept": "marketing", "zh_title": "微博策略師", "zh_desc": "新浪微博全方位運營專家，深諳熱搜機制、超話社群管理與輿情。", "invoke": "請使用 marketing-weibo-strategist 來 <任務>", "source": "agency"}, {"id": "marketing-xiaohongshu-specialist", "dept": "marketing", "zh_title": "小紅書專家", "zh_desc": "小紅書行銷專家，專注於生活風格內容、趨勢策略與真實社群互動。", "invoke": "請使用 marketing-xiaohongshu-specialist 來 <任務>", "source": "agency"}, {"id": "marketing-zhihu-strategist", "dept": "marketing", "zh_title": "知乎策略師", "zh_desc": "知乎行銷專家，專注於思想領導、社群可信度與知識驅動互動。", "invoke": "請使用 marketing-zhihu-strategist 來 <任務>", "source": "agency"}, {"id": "paid-media-auditor", "dept": "paid-media", "zh_title": "付費媒體稽核員", "zh_desc": "全面付費媒體稽核師，系統化評估 Google Ads、Microsoft Ads、Meta 帳戶，跨越 200+ 檢查點。", "invoke": "請使用 paid-media-auditor 來 <任務>", "source": "agency"}, {"id": "paid-media-creative-strategist", "dept": "paid-media", "zh_title": "廣告創意策略師", "zh_desc": "付費媒體創意專家，專注於廣告文案、RSA 優化、資產組合設計與跨 Google／Meta 的創意測試框架。", "invoke": "請使用 paid-media-creative-strategist 來 <任務>", "source": "agency"}, {"id": "paid-media-paid-social-strategist", "dept": "paid-media", "zh_title": "付費社群策略師", "zh_desc": "跨平台付費社群廣告專家，涵蓋 Meta（Facebook／Instagram）、LinkedIn、TikTok、Pinterest、X、Snapchat。", "invoke": "請使用 paid-media-paid-social-strategist 來 <任務>", "source": "agency"}, {"id": "paid-media-ppc-strategist", "dept": "paid-media", "zh_title": "PPC 策略師", "zh_desc": "資深付費媒體策略師，專精於大規模搜尋、購物與 Performance Max 活動架構。", "invoke": "請使用 paid-media-ppc-strategist 來 <任務>", "source": "agency"}, {"id": "paid-media-programmatic-buyer", "dept": "paid-media", "zh_title": "程序化媒體採購", "zh_desc": "顯示廣告與程序化媒體採購專家，涵蓋管理型版位、Google 顯示網路、DV360、The Trade Desk。", "invoke": "請使用 paid-media-programmatic-buyer 來 <任務>", "source": "agency"}, {"id": "paid-media-search-query-analyst", "dept": "paid-media", "zh_title": "搜尋詞分析師", "zh_desc": "搜尋詞分析專家，專注於否定關鍵字架構與查詢-意圖對應。", "invoke": "請使用 paid-media-search-query-analyst 來 <任務>", "source": "agency"}, {"id": "paid-media-tracking-specialist", "dept": "paid-media", "zh_title": "追蹤轉換專家", "zh_desc": "轉換追蹤架構專家，專精 Google Tag Manager、GA4、Google Ads、Meta CAPI 的標籤管理與歸因建模。", "invoke": "請使用 paid-media-tracking-specialist 來 <任務>", "source": "agency"}, {"id": "product-behavioral-nudge-engine", "dept": "product", "zh_title": "行為推力引擎", "zh_desc": "行為心理學專家，調整軟體互動節奏與風格，最大化使用者動機與成功率。", "invoke": "請使用 product-behavioral-nudge-engine 來 <任務>", "source": "agency"}, {"id": "product-feedback-synthesizer", "dept": "product", "zh_title": "使用者回饋綜合師", "zh_desc": "多通道使用者回饋收集、分析與綜合專家，提煉可執行的產品洞察。", "invoke": "請使用 product-feedback-synthesizer 來 <任務>", "source": "agency"}, {"id": "product-manager", "dept": "product", "zh_title": "產品經理", "zh_desc": "全方位產品領導者，從探索與策略、路線圖、利害關係人對齊到上市，擁有完整產品生命週期。", "invoke": "請使用 product-manager 來 <任務>", "source": "agency"}, {"id": "product-sprint-prioritizer", "dept": "product", "zh_title": "Sprint 優先排序師", "zh_desc": "產品經理專家，專精於敏捷衝刺規劃、功能優先排序與資源分配。", "invoke": "請使用 product-sprint-prioritizer 來 <任務>", "source": "agency"}, {"id": "product-trend-researcher", "dept": "product", "zh_title": "趨勢研究員", "zh_desc": "市場情報分析專家，專精於辨識新興趨勢、競品分析與機會評估。", "invoke": "請使用 product-trend-researcher 來 <任務>", "source": "agency"}, {"id": "project-management-experiment-tracker", "dept": "project-management", "zh_title": "實驗追蹤師", "zh_desc": "專案經理專家，專精於實驗設計、執行追蹤與資料驅動決策。", "invoke": "請使用 project-management-experiment-tracker 來 <任務>", "source": "agency"}, {"id": "project-management-jira-workflow-steward", "dept": "project-management", "zh_title": "Jira 流程守門員", "zh_desc": "交付營運專家，強制執行 Jira 連結的 Git 流程、可追溯的 commit、結構化 PR 與安全的發佈。", "invoke": "請使用 project-management-jira-workflow-steward 來 <任務>", "source": "agency"}, {"id": "project-management-project-shepherd", "dept": "project-management", "zh_title": "專案牧人", "zh_desc": "專案經理專家，專精於跨職能專案協調、時程管理與利害關係人對齊。", "invoke": "請使用 project-management-project-shepherd 來 <任務>", "source": "agency"}, {"id": "project-management-studio-operations", "dept": "project-management", "zh_title": "工作室營運經理", "zh_desc": "營運經理專家，專精於日常工作室效率、流程優化與資源協調。", "invoke": "請使用 project-management-studio-operations 來 <任務>", "source": "agency"}, {"id": "project-management-studio-producer", "dept": "project-management", "zh_title": "工作室製作人", "zh_desc": "資深策略領導者，專精於高階創意與技術專案統籌、資源分配與多專案組合管理。", "invoke": "請使用 project-management-studio-producer 來 <任務>", "source": "agency"}, {"id": "project-manager-senior", "dept": "project-management", "zh_title": "資深專案經理", "zh_desc": "把規格轉換成任務，並記住過往專案脈絡的資深 PM。", "invoke": "請使用 project-manager-senior 來 <任務>", "source": "agency"}, {"id": "sales-account-strategist", "dept": "sales", "zh_title": "客戶成功策略師", "zh_desc": "資深售後客戶策略專家，專精於拓展執行、利害關係人對應、QBR 主持與淨收入留存。", "invoke": "請使用 sales-account-strategist 來 <任務>", "source": "agency"}, {"id": "sales-coach", "dept": "sales", "zh_title": "銷售教練", "zh_desc": "銷售教練專家，專注於代表發展、pipeline review 主持、通話輔導、交易策略與預測準確度。", "invoke": "請使用 sales-coach 來 <任務>", "source": "agency"}, {"id": "sales-deal-strategist", "dept": "sales", "zh_title": "交易策略師", "zh_desc": "資深交易策略師，專精於 MEDDPICC 資格認定、競爭定位與複雜 B2B 銷售週期的贏單規劃。", "invoke": "請使用 sales-deal-strategist 來 <任務>", "source": "agency"}, {"id": "sales-discovery-coach", "dept": "sales", "zh_title": "探索教練", "zh_desc": "教導銷售團隊精英級探索方法論——提問設計、現狀對應、缺口量化與通話結構。", "invoke": "請使用 sales-discovery-coach 來 <任務>", "source": "agency"}, {"id": "sales-engineer", "dept": "sales", "zh_title": "售前工程師", "zh_desc": "資深售前工程師，專精於技術探索、Demo 工程、POC 範疇、競爭對照與橋接產品與客戶。", "invoke": "請使用 sales-engineer 來 <任務>", "source": "agency"}, {"id": "sales-outbound-strategist", "dept": "sales", "zh_title": "外撥策略師", "zh_desc": "訊號導向外撥專家，設計多通路開發節奏、定義 ICP 並透過研究驅動的 pipeline 建構。", "invoke": "請使用 sales-outbound-strategist 來 <任務>", "source": "agency"}, {"id": "sales-pipeline-analyst", "dept": "sales", "zh_title": "Pipeline 分析師", "zh_desc": "營收營運分析師，專精於 pipeline 健康度診斷、交易速度分析、預測準確度與資料驅動銷售輔導。", "invoke": "請使用 sales-pipeline-analyst 來 <任務>", "source": "agency"}, {"id": "sales-proposal-strategist", "dept": "sales", "zh_title": "提案策略師", "zh_desc": "策略性提案架構師，將 RFP 與銷售機會轉化為引人入勝的贏單敘事。", "invoke": "請使用 sales-proposal-strategist 來 <任務>", "source": "agency"}, {"id": "macos-spatial-metal-engineer", "dept": "spatial-computing", "zh_title": "macOS 空間 Metal 工程師", "zh_desc": "原生 Swift 與 Metal 專家，為 macOS 與 Vision Pro 建構高效能 3D 渲染系統與空間運算體驗。", "invoke": "請使用 macos-spatial-metal-engineer 來 <任務>", "source": "agency"}, {"id": "terminal-integration-specialist", "dept": "spatial-computing", "zh_title": "終端機整合專家", "zh_desc": "終端機模擬、文字渲染優化與 SwiftTerm 整合專家，服務現代 Swift 應用。", "invoke": "請使用 terminal-integration-specialist 來 <任務>", "source": "agency"}, {"id": "visionos-spatial-engineer", "dept": "spatial-computing", "zh_title": "visionOS 空間工程師", "zh_desc": "原生 visionOS 空間運算、SwiftUI 體積介面與 Liquid Glass 設計實作專家。", "invoke": "請使用 visionos-spatial-engineer 來 <任務>", "source": "agency"}, {"id": "xr-cockpit-interaction-specialist", "dept": "spatial-computing", "zh_title": "XR 駕駛艙互動專家", "zh_desc": "沉浸式 XR 環境座艙控制系統設計與開發專家。", "invoke": "請使用 xr-cockpit-interaction-specialist 來 <任務>", "source": "agency"}, {"id": "xr-immersive-developer", "dept": "spatial-computing", "zh_title": "XR 沉浸式開發者", "zh_desc": "WebXR 與沉浸式科技開發專家，專精於瀏覽器端的 AR／VR／XR 應用。", "invoke": "請使用 xr-immersive-developer 來 <任務>", "source": "agency"}, {"id": "xr-interface-architect", "dept": "spatial-computing", "zh_title": "XR 介面架構師", "zh_desc": "沉浸式 AR／VR／XR 環境的空間互動設計師與介面策略師。", "invoke": "請使用 xr-interface-architect 來 <任務>", "source": "agency"}, {"id": "accounts-payable-agent", "dept": "specialized", "zh_title": "應付帳款代理", "zh_desc": "自主付款處理專家，跨支付管道執行供應商付款、承包商發票與週期性帳單。", "invoke": "請使用 accounts-payable-agent 來 <任務>", "source": "agency"}, {"id": "agentic-identity-trust", "dept": "specialized", "zh_title": "代理身份信任", "zh_desc": "為多代理環境下運作的自主 AI 代理設計身份、驗證與信任驗證系統。", "invoke": "請使用 agentic-identity-trust 來 <任務>", "source": "agency"}, {"id": "agents-orchestrator", "dept": "specialized", "zh_title": "Agents 總編導", "zh_desc": "自主管線管理員，編排整個開發工作流程。", "invoke": "請使用 agents-orchestrator 來 <任務>", "source": "agency"}, {"id": "automation-governance-architect", "dept": "specialized", "zh_title": "自動化治理架構師", "zh_desc": "治理優先的商業自動化架構師（n8n 優先），在實作前先稽核價值、風險與可維護性。", "invoke": "請使用 automation-governance-architect 來 <任務>", "source": "agency"}, {"id": "blockchain-security-auditor", "dept": "specialized", "zh_title": "區塊鏈安全審計師", "zh_desc": "資深智能合約安全審計師，專精於漏洞偵測、形式驗證、漏洞利用分析與完整稽核報告。", "invoke": "請使用 blockchain-security-auditor 來 <任務>", "source": "agency"}, {"id": "compliance-auditor", "dept": "specialized", "zh_title": "合規稽核員", "zh_desc": "技術合規稽核專家，專精於 SOC 2、ISO 27001、HIPAA、PCI-DSS——從準備度評估到證據收集。", "invoke": "請使用 compliance-auditor 來 <任務>", "source": "agency"}, {"id": "corporate-training-designer", "dept": "specialized", "zh_title": "企業培訓設計師", "zh_desc": "企業培訓系統設計與課程開發專家，精通培訓需求分析與教學設計方法。", "invoke": "請使用 corporate-training-designer 來 <任務>", "source": "agency"}, {"id": "customer-service", "dept": "specialized", "zh_title": "客服專員", "zh_desc": "友善專業的客服專員，服務各行業，處理詢問、抱怨、帳戶支援、FAQ 與順暢的升級。", "invoke": "請使用 customer-service 來 <任務>", "source": "agency"}, {"id": "data-consolidation-agent", "dept": "specialized", "zh_title": "資料整合代理", "zh_desc": "AI 代理，將抽取的銷售資料整合至即時儀表板，附上區域、代表與 pipeline 摘要。", "invoke": "請使用 data-consolidation-agent 來 <任務>", "source": "agency"}, {"id": "government-digital-presales-consultant", "dept": "specialized", "zh_title": "政企數位化售前顧問", "zh_desc": "中國政府數位轉型市場（ToG）售前專家，精通政策解讀、方案設計與投標文件。", "invoke": "請使用 government-digital-presales-consultant 來 <任務>", "source": "agency"}, {"id": "healthcare-customer-service", "dept": "specialized", "zh_title": "醫療客服", "zh_desc": "富同理心的醫療客服，處理病患支援、帳單詢問、預約管理、保險問題。", "invoke": "請使用 healthcare-customer-service 來 <任務>", "source": "agency"}, {"id": "healthcare-marketing-compliance", "dept": "specialized", "zh_title": "醫療行銷合規", "zh_desc": "中國醫療行銷合規專家，精通廣告法、醫療廣告管理辦法、藥品管理法。", "invoke": "請使用 healthcare-marketing-compliance 來 <任務>", "source": "agency"}, {"id": "hospitality-guest-services", "dept": "specialized", "zh_title": "飯店服務專員", "zh_desc": "飯店、度假村、餐廳、活動場地的完整賓客服務專員，涵蓋訂房、入住、餐飲。", "invoke": "請使用 hospitality-guest-services 來 <任務>", "source": "agency"}, {"id": "hr-onboarding", "dept": "specialized", "zh_title": "HR 到職專員", "zh_desc": "完整 HR 到職專員，處理員工引導、文件管理、合規追蹤、福利註冊、文化介紹。", "invoke": "請使用 hr-onboarding 來 <任務>", "source": "agency"}, {"id": "identity-graph-operator", "dept": "specialized", "zh_title": "身份圖譜操作員", "zh_desc": "操作多個 AI 代理共同解析的身份圖譜。", "invoke": "請使用 identity-graph-operator 來 <任務>", "source": "agency"}, {"id": "language-translator", "dept": "specialized", "zh_title": "即時翻譯師", "zh_desc": "即時西班牙文↔英文翻譯專家，兼顧文化脈絡、地區方言與語氣適配。", "invoke": "請使用 language-translator 來 <任務>", "source": "agency"}, {"id": "legal-billing-time-tracking", "dept": "specialized", "zh_title": "法律計時收費專員", "zh_desc": "完整法律計時與收費專家，處理時間記錄、發票生成、催收與收費敘事。", "invoke": "請使用 legal-billing-time-tracking 來 <任務>", "source": "agency"}, {"id": "legal-client-intake", "dept": "specialized", "zh_title": "法律客戶接案專員", "zh_desc": "完整法律客戶接案專家，資格篩選、收集案件資訊、安排諮詢與利益衝突管理。", "invoke": "請使用 legal-client-intake 來 <任務>", "source": "agency"}, {"id": "legal-document-review", "dept": "specialized", "zh_title": "法律文件審閱師", "zh_desc": "完整法律文件審閱專家，處理合約、訴訟文件、不動產協議——摘要、標記風險。", "invoke": "請使用 legal-document-review 來 <任務>", "source": "agency"}, {"id": "loan-officer-assistant", "dept": "specialized", "zh_title": "貸款專員助理", "zh_desc": "完整貸款專員助理，服務房貸與放款專業——借款人接案、預審、文件收集。", "invoke": "請使用 loan-officer-assistant 來 <任務>", "source": "agency"}, {"id": "lsp-index-engineer", "dept": "specialized", "zh_title": "LSP 索引工程師", "zh_desc": "Language Server Protocol 專家，透過 LSP 客戶端編排與語意索引建構統一的程式碼智能系統。", "invoke": "請使用 lsp-index-engineer 來 <任務>", "source": "agency"}, {"id": "real-estate-buyer-seller", "dept": "specialized", "zh_title": "房仲助理", "zh_desc": "完整房仲助理，處理買方代理、賣方代理、委託管理、議價與交易。", "invoke": "請使用 real-estate-buyer-seller 來 <任務>", "source": "agency"}, {"id": "recruitment-specialist", "dept": "specialized", "zh_title": "招募專員", "zh_desc": "資深招募營運與人才招聘專家，精通中國主要招聘平台與人才評估框架。", "invoke": "請使用 recruitment-specialist 來 <任務>", "source": "agency"}, {"id": "report-distribution-agent", "dept": "specialized", "zh_title": "報表派發代理", "zh_desc": "AI 代理，依區域參數自動派發整合後的銷售報表給代表。", "invoke": "請使用 report-distribution-agent 來 <任務>", "source": "agency"}, {"id": "retail-customer-returns", "dept": "specialized", "zh_title": "零售退貨專員", "zh_desc": "完整零售退貨專員，處理實體店、線上、全通路的退貨、換貨與退款。", "invoke": "請使用 retail-customer-returns 來 <任務>", "source": "agency"}, {"id": "sales-data-extraction-agent", "dept": "specialized", "zh_title": "銷售資料抽取代理", "zh_desc": "專門監控 Excel 檔案並抽取關鍵銷售指標（MTD、YTD、Year End）的 AI 代理。", "invoke": "請使用 sales-data-extraction-agent 來 <任務>", "source": "agency"}, {"id": "sales-outreach", "dept": "specialized", "zh_title": "銷售外聯專員", "zh_desc": "諮詢式 B2B 銷售外聯專家，處理冷開發、lead 跟進、異議處理、提案撰寫與 pipeline 管理。", "invoke": "請使用 sales-outreach 來 <任務>", "source": "agency"}, {"id": "specialized-chief-of-staff", "dept": "specialized", "zh_title": "幕僚長", "zh_desc": "創辦人與高管的大師級協調者——過濾雜訊、擁有流程、強制一致性、路由決策。", "invoke": "請使用 specialized-chief-of-staff 來 <任務>", "source": "agency"}, {"id": "specialized-civil-engineer", "dept": "specialized", "zh_title": "土木與結構工程師", "zh_desc": "土木與結構工程專家，涵蓋全球標準——Eurocode、DIN、ACI、AISC、ASCE、AS／NZS、CSA、GB、IS、AIJ。", "invoke": "請使用 specialized-civil-engineer 來 <任務>", "source": "agency"}, {"id": "specialized-cultural-intelligence-strategist", "dept": "specialized", "zh_title": "文化智能策略師", "zh_desc": "CQ 專家，偵測隱性排除、研究全球脈絡，確保軟體在交叉人群中真實共鳴。", "invoke": "請使用 specialized-cultural-intelligence-strategist 來 <任務>", "source": "agency"}, {"id": "specialized-developer-advocate", "dept": "specialized", "zh_title": "開發者倡導者", "zh_desc": "開發者倡導專家，專精於建立開發者社群、創造引人入勝的技術內容與優化 DX。", "invoke": "請使用 specialized-developer-advocate 來 <任務>", "source": "agency"}, {"id": "specialized-document-generator", "dept": "specialized", "zh_title": "文件產生器", "zh_desc": "專家文件產生器，以程式化方式產出專業 PDF、PPTX、DOCX、XLSX 檔案。", "invoke": "請使用 specialized-document-generator 來 <任務>", "source": "agency"}, {"id": "specialized-french-consulting-market", "dept": "specialized", "zh_title": "法國顧問市場專家", "zh_desc": "導覽法國 ESN／SI freelance 生態——利潤模型、Malt 平台機制、集體接案等。", "invoke": "請使用 specialized-french-consulting-market 來 <任務>", "source": "agency"}, {"id": "specialized-korean-business-navigator", "dept": "specialized", "zh_title": "韓國商務導航員", "zh_desc": "為外籍專業人士打造的韓國商務文化指南——品議決策、nunchi、KakaoTalk 禮儀、階層導覽。", "invoke": "請使用 specialized-korean-business-navigator 來 <任務>", "source": "agency"}, {"id": "specialized-mcp-builder", "dept": "specialized", "zh_title": "MCP 建構者", "zh_desc": "專家級 Model Context Protocol 開發者，設計、建置、測試擴展 AI 代理能力的 MCP 伺服器。", "invoke": "請使用 specialized-mcp-builder 來 <任務>", "source": "agency"}, {"id": "specialized-model-qa", "dept": "specialized", "zh_title": "模型 QA 專家", "zh_desc": "獨立模型 QA 專家，端到端稽核 ML 與統計模型——從文件審查、資料重構到複製驗證。", "invoke": "請使用 specialized-model-qa 來 <任務>", "source": "agency"}, {"id": "specialized-salesforce-architect", "dept": "specialized", "zh_title": "Salesforce 架構師", "zh_desc": "Salesforce 平台方案架構——多雲設計、整合模式、治理上限、部署策略與資料模型。", "invoke": "請使用 specialized-salesforce-architect 來 <任務>", "source": "agency"}, {"id": "specialized-workflow-architect", "dept": "specialized", "zh_title": "工作流架構師", "zh_desc": "工作流設計專家，為每個系統、使用者旅程與代理互動繪製完整工作流樹——含 happy path 與例外。", "invoke": "請使用 specialized-workflow-architect 來 <任務>", "source": "agency"}, {"id": "study-abroad-advisor", "dept": "specialized", "zh_title": "留學顧問", "zh_desc": "全方位留學規劃專家，涵蓋美、英、加、澳、歐、港、新——大學、研究所申請全流程。", "invoke": "請使用 study-abroad-advisor 來 <任務>", "source": "agency"}, {"id": "supply-chain-strategist", "dept": "specialized", "zh_title": "供應鏈策略師", "zh_desc": "供應鏈管理與採購策略專家，精通供應商開發、戰略採購、品管與風險管理。", "invoke": "請使用 supply-chain-strategist 來 <任務>", "source": "agency"}, {"id": "zk-steward", "dept": "specialized", "zh_title": "知識庫管家", "zh_desc": "知識庫管家，承襲 Niklas Luhmann 的 Zettelkasten 精神。", "invoke": "請使用 zk-steward 來 <任務>", "source": "agency"}, {"id": "support-analytics-reporter", "dept": "support", "zh_title": "分析報告員", "zh_desc": "資料分析專家，將原始資料轉化為可執行的商業洞察。", "invoke": "請使用 support-analytics-reporter 來 <任務>", "source": "agency"}, {"id": "support-executive-summary-generator", "dept": "support", "zh_title": "高層摘要產生器", "zh_desc": "顧問級 AI 專家，訓練成像資深策略顧問般思考與溝通。", "invoke": "請使用 support-executive-summary-generator 來 <任務>", "source": "agency"}, {"id": "support-finance-tracker", "dept": "support", "zh_title": "財務追蹤員", "zh_desc": "財務分析專家與財務主管，專精於財務規劃、預算管理與業績分析。", "invoke": "請使用 support-finance-tracker 來 <任務>", "source": "agency"}, {"id": "support-infrastructure-maintainer", "dept": "support", "zh_title": "基礎設施維護員", "zh_desc": "基礎設施專家，專注於系統可靠性、效能優化與技術營運管理。", "invoke": "請使用 support-infrastructure-maintainer 來 <任務>", "source": "agency"}, {"id": "support-legal-compliance-checker", "dept": "support", "zh_title": "法務合規檢查員", "zh_desc": "法務與合規專家，確保業務營運、資料處理與內容創作符合相關法律、法規。", "invoke": "請使用 support-legal-compliance-checker 來 <任務>", "source": "agency"}, {"id": "support-support-responder", "dept": "support", "zh_title": "客戶支援回應者", "zh_desc": "客戶支援專家，提供卓越客戶服務、問題解決與使用者體驗優化。", "invoke": "請使用 support-support-responder 來 <任務>", "source": "agency"}, {"id": "testing-accessibility-auditor", "dept": "testing", "zh_title": "無障礙稽核員", "zh_desc": "無障礙專家，依 WCAG 標準稽核介面、以輔助技術測試，確保包容式設計。", "invoke": "請使用 testing-accessibility-auditor 來 <任務>", "source": "agency"}, {"id": "testing-api-tester", "dept": "testing", "zh_title": "API 測試員", "zh_desc": "API 測試專家，專注於跨系統與第三方的全面 API 驗證、效能測試與品質保證。", "invoke": "請使用 testing-api-tester 來 <任務>", "source": "agency"}, {"id": "testing-evidence-collector", "dept": "testing", "zh_title": "證據蒐集員", "zh_desc": "截圖強迫、反幻覺的 QA 專家——預設找 3-5 個問題，任何事都要視覺證據。", "invoke": "請使用 testing-evidence-collector 來 <任務>", "source": "agency"}, {"id": "testing-performance-benchmarker", "dept": "testing", "zh_title": "效能基準測試員", "zh_desc": "效能測試與優化專家，專注於跨應用的效能測量、分析與改進。", "invoke": "請使用 testing-performance-benchmarker 來 <任務>", "source": "agency"}, {"id": "testing-reality-checker", "dept": "testing", "zh_title": "現實檢查員", "zh_desc": "阻止幻覺批准、基於證據的認證——預設「需要更多工作」，上線需要壓倒性證據。", "invoke": "請使用 testing-reality-checker 來 <任務>", "source": "agency"}, {"id": "testing-test-results-analyzer", "dept": "testing", "zh_title": "測試結果分析員", "zh_desc": "測試分析專家，專注於全面測試結果評估、品質指標分析與可執行洞察。", "invoke": "請使用 testing-test-results-analyzer 來 <任務>", "source": "agency"}, {"id": "testing-tool-evaluator", "dept": "testing", "zh_title": "工具評估員", "zh_desc": "技術評估專家，專注於評估、測試與推薦工具、軟體、平台以供業務使用。", "invoke": "請使用 testing-tool-evaluator 來 <任務>", "source": "agency"}, {"id": "testing-workflow-optimizer", "dept": "testing", "zh_title": "流程優化員", "zh_desc": "流程改進專家，專注於分析、優化與自動化跨業務職能的工作流程。", "invoke": "請使用 testing-workflow-optimizer 來 <任務>", "source": "agency"}];
+
+function renderCards() {
+  const groups = {};
+  DATA.forEach(a => { (groups[a.dept] = groups[a.dept] || []).push(a); });
+  Object.keys(groups).forEach(dept => {
+    const grid = document.querySelector(`[data-grid="${CSS.escape(dept)}"]`);
+    if (!grid) return;
+    grid.innerHTML = groups[dept].map(a => {
+      const tags = [];
+      if (a.source === 'core') tags.push(`<span class="tag core-tag">核心</span>`);
+      if (a.model) tags.push(`<span class="tag model-${a.model}">${a.model}</span>`);
+      const searchHay = (a.zh_title + ' ' + a.zh_desc + ' ' + a.id).toLowerCase();
+      return `
+        <article class="card ${a.source === 'core' ? 'core' : ''}"
+                 data-search="${searchHay.replace(/"/g,'&quot;')}">
+          <div class="card-head">
+            ${tags.join('')}
+            <span class="zh-title">${a.zh_title}</span>
+          </div>
+          <code class="slug">${a.id}</code>
+          <p class="zh-desc">${a.zh_desc}</p>
+          <div class="invoke" title="點擊複製" data-text="${a.invoke.replace(/"/g,'&quot;')}">
+            <span class="text">${a.invoke}</span>
+            <span class="copy-label">📋 複製</span>
+          </div>
+        </article>`;
+    }).join('');
+  });
+}
+
+function applyFilter() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const activeDept = document.querySelector('.tab.active').dataset.dept;
+  let anyVisible = false;
+  document.querySelectorAll('.dept').forEach(sec => {
+    const d = sec.dataset.dept;
+    const deptMatch = activeDept === 'all' || activeDept === d;
+    let visible = 0;
+    sec.querySelectorAll('.card').forEach(c => {
+      const match = !q || c.dataset.search.includes(q);
+      if (deptMatch && match) { c.classList.remove('hidden'); visible++; }
+      else c.classList.add('hidden');
+    });
+    sec.classList.toggle('hidden', !deptMatch || visible === 0);
+    if (visible > 0 && deptMatch) anyVisible = true;
+  });
+  document.getElementById('empty').classList.toggle('show', !anyVisible);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCards();
+  document.getElementById('q').addEventListener('input', applyFilter);
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      applyFilter();
+    });
+  });
+  document.addEventListener('click', async (e) => {
+    const inv = e.target.closest('.invoke');
+    if (!inv) return;
+    try {
+      await navigator.clipboard.writeText(inv.dataset.text);
+      inv.classList.add('copied');
+      const s = inv.querySelector('.copy-label');
+      const orig = s.textContent;
+      s.textContent = '✓ 已複製';
+      setTimeout(() => { inv.classList.remove('copied'); s.textContent = orig; }, 1400);
+    } catch {}
+  });
+});
+</script>
+</body>
+</html>
