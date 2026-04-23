@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>AI Workspace Docs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI 工作區的可瀏覽文件集合">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #f4efe4;
+  --surface-raised: #ffffff;
+
+  --sage-50:  #eef3eb;
+  --sage-100: #dbe6d1;
+  --sage-500: #7ca57a;
+  --sage-700: #4f7d54;
+  --sage-900: #2d4a30;
+
+  --peach-bg: #f5dfce; --peach: #c88860;
+  --sky-bg:   #d9e6ee; --sky:   #6a92ae;
+  --amber-bg: #f3e2c6; --amber: #b08248;
+
+  --text-primary:   #2d2a22;
+  --text-secondary: #6b6558;
+  --text-tertiary:  #9a9487;
+
+  --border-soft: rgba(74, 64, 48, 0.08);
+  --border-card: rgba(74, 64, 48, 0.06);
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(74,64,48,0.04), 0 0 0 1px var(--border-card);
+  --shadow-md: 0 2px 6px rgba(74,64,48,0.06), 0 0 0 1px var(--border-card);
+
+  --font-sans: "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+.hero {
+  margin-bottom: 48px;
+}
+.hero .kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--sage-50);
+  color: var(--sage-700);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-width: 640px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin: 40px 0 16px;
+}
+
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.doc-card {
+  display: block;
+  padding: 20px 22px;
+  background: var(--surface-raised);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .14s ease, box-shadow .14s ease;
+  border-left: 4px solid var(--sage-500);
+}
+.doc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(74,64,48,0.08), 0 0 0 1px var(--border-card);
+}
+.doc-card.accent-amber { border-left-color: var(--amber); }
+.doc-card.accent-sky   { border-left-color: var(--sky); }
+.doc-card.accent-peach { border-left-color: var(--peach); }
+
+.doc-card .tag-row {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.doc-card .tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--sage-50);
+  color: var(--sage-700);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.doc-card .tag.amber { background: var(--amber-bg); color: var(--amber); }
+.doc-card .tag.sky   { background: var(--sky-bg);   color: var(--sky); }
+.doc-card .tag.peach { background: var(--peach-bg); color: var(--peach); }
+
+.doc-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.doc-card p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.doc-card .open {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sage-700);
+  font-family: var(--font-mono);
+}
+.doc-card .open::after {
+  content: " →";
+  transition: transform .14s ease;
+  display: inline-block;
+}
+.doc-card:hover .open::after {
+  transform: translateX(3px);
+}
+
+.meta {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+.meta a {
+  color: var(--sage-700);
+  text-decoration: none;
+  font-weight: 500;
+}
+.meta a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 32px 16px 48px; }
+  .hero h1 { font-size: 24px; }
+  .hero p { font-size: 15px; }
+  .docs { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">AI WORKSPACE · DOCS</span>
+    <h1>AI 工作區文件集</h1>
+    <p>開發流程中的可瀏覽參考：sub-agents 總覽、設計定案、操作手冊等。全數為靜態 HTML，可直接離線保存。</p>
+  </header>
+
+  <div class="section-label">可用文件</div>
+
+  <div class="docs">
+
+    <a class="doc-card accent-amber" href="agents-catalog.html">
+      <div class="tag-row">
+        <span class="tag amber">目錄</span>
+        <span class="tag">190 支</span>
+      </div>
+      <h3>Sub-agents 總覽</h3>
+      <p>Claude Code / Gemini CLI 共用的 190 支 sub-agents（核心 6 + agency-agents 184），支援搜尋、部門分頁、指令一鍵複製。</p>
+      <span class="open">開啟</span>
+    </a>
+
+    <!-- 未來新增文件：複製上方 <a class="doc-card"> 區塊，改 href、tag、h3、p 即可。
+         可用的 accent 色：amber / sky / peach（或留空用預設 sage）。 -->
+
+  </div>
+
+  <footer class="meta">
+    原始碼：<a href="https://github.com/Hereisaa/ai-workspace-docs" target="_blank" rel="noopener">github.com/Hereisaa/ai-workspace-docs</a>
+    ｜ 以 GitHub Pages 發佈
+  </footer>
+
+</div>
+</body>
+</html>
